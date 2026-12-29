@@ -1,0 +1,52 @@
+/* 和血量数字共用一行，给左上方的增伤栏留出原来的空间。 */
+#guard-meter {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: 18px auto 1fr;
+  align-items: center;
+  gap: 5px;
+  width: 119px;
+  padding: 6px 7px;
+  background: #061621cb;
+  color: #87ceff;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#guard-meter.suit {color: #77eed1}
+#guard-meter.spent {color: #ffac84}
+#guard-meter svg {width: 18px; height: 18px}
+#guard-meter.suit .vest, #guard-meter:not(.suit) .bio {display: none}
+#guard-value {text-align: right; font-variant-numeric: tabular-nums}
+#guard-meter div {grid-column: 1 / -1; height: 3px; background: #9fbfda38}
+#guard-fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: currentColor;
+  transition: transform .12s ease-out;
+}
+#guard-notice {
+  position: fixed;
+  top: calc(50% + 14px);
+  left: calc(50% + 58px);
+  padding: 4px 9px;
+  background: #071825d9;
+  border-left: 2px solid currentColor;
+  color: #ffbb88;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#guard-notice.outgoing {color: #8de6ff}
+#guard-notice.minor {
+  position: absolute;
+  left: 58px;
+  top: 9px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #98d7ff;
+  font-size: 12px;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "bio-siege-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:cloud": "npm run build -- --base=./ --outDir=dist-cloud",
+    "type-check": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

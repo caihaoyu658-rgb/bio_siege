@@ -1,0 +1,18 @@
+Host bio-siege-editor
+    HostName 49.234.53.210
+    User ubuntu
+    IdentityFile ~/.ssh/wilderness_49_234_53_210_ed25519
+    IdentitiesOnly yes
+    BatchMode yes
+    UserKnownHostsFile tencent_known_hosts
+    StrictHostKeyChecking yes
+    UpdateHostKeys no
+    ForwardAgent no
+    ForwardX11 no
+    GatewayPorts no
+    ExitOnForwardFailure yes
+    LocalForward 127.0.0.1:7601 127.0.0.1:7601
+    LocalForward 127.0.0.1:7600 127.0.0.1:7600
+    ConnectTimeout 10
+    ServerAliveInterval 15
+    ServerAliveCountMax 3

@@ -1,0 +1,102 @@
+/* 两枚徽章共用一张透明图。落点在准星、换弹进度与底部技能栏之间。 */
+#streak {
+  --flare: #ff6837;
+  position: absolute;
+  top: max(62%, calc(50% + 76px));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2;
+  width: clamp(122px, 23vh, 226px);
+  text-align: center;
+  animation: medal-life 1.6s ease-out both;
+}
+#streak[data-kind="mutant"] { --flare: #b4ff36 }
+#streak.head { --flare: #ffb829 }
+#streak .medal-art {
+  width: 100%;
+  aspect-ratio: 2;
+  background: url('/assets/ui/medals.webp') center bottom / 100% 200% no-repeat;
+  filter: drop-shadow(0 3px 3px #170a01db);
+  animation: medal-strike .32s cubic-bezier(.17,.78,.28,1) both;
+}
+#streak[data-kind="mutant"] .medal-art { background-position: center top }
+#streak::before, #streak::after {
+  content: "";
+  position: absolute;
+  width: 155%;
+  left: -27.5%;
+  z-index: -1;
+}
+#streak::before {
+  top: 0;
+  aspect-ratio: 3.1;
+  background: radial-gradient(ellipse, #fff 6%, var(--flare) 21%, transparent 68%);
+  animation: medal-flare .5s ease-out both;
+}
+#streak::after {
+  top: 23%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--flare), #fff, var(--flare), transparent);
+  box-shadow: 0 0 12px var(--flare);
+  animation: medal-line .47s ease-out both;
+}
+#streak .medal-title {
+  position: relative;
+  margin: -5% -18% 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .55em;
+  padding: .14em 0 .24em;
+  background: linear-gradient(90deg, transparent, #110b08e8 27% 73%, transparent);
+  color: #ffefb3;
+  font: italic 900 clamp(14px, 2.24vh, 23px)/1.24 var(--font);
+  letter-spacing: .1em;
+  text-shadow: 0 2px 1px #220900, 0 0 6px #000;
+  animation: medal-title .18s .05s ease-out both;
+}
+#streak .medal-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  width: 68%;
+  background: linear-gradient(90deg, transparent, var(--flare), #fff7c5, var(--flare), transparent);
+}
+#streak.head .medal-title { color: #ffcf53 }
+#medal-chain { color: #fff; font-size: 1.19em; letter-spacing: .035em }
+#medal-chain:empty { display: none }
+@keyframes medal-life {
+  0%, 77% { opacity: 1; transform: translateY(0) }
+  100% { opacity: 0; transform: translateY(-8px) }
+}
+@keyframes medal-strike {
+  0% { transform: scale(1.42); opacity: .18 }
+  33% { transform: scale(.92); opacity: 1 }
+  65% { transform: scale(1.05) }
+  100% { transform: scale(1) }
+}
+@keyframes medal-line {
+  0% { transform: scaleX(.18); opacity: 0 }
+  25% { opacity: 1 }
+  100% { transform: scaleX(1.2); opacity: 0 }
+}
+@keyframes medal-flare {
+  0% { transform: scale(.4); opacity: 0 }
+  21% { transform: scale(1.15); opacity: .9 }
+  100% { transform: scale(.84); opacity: .23 }
+}
+@keyframes medal-title {
+  from { opacity: 0; transform: translateY(8px) }
+}
+@media (max-height: 710px) {
+  #hud.zombie #streak { top: 56%; width: 21vh }
+}
+@media (max-height: 560px) {
+  #streak { width: 19vh }
+  #hud.zombie #streak { top: calc(50% + 24px); width: 18vh }
+}
+@media (prefers-reduced-motion: reduce) {
+  #streak, #streak .medal-art, #streak .medal-title { animation: none }
+  #streak::before, #streak::after { display: none }
+}

@@ -1,0 +1,5 @@
+{
+  "none":  { "name": "不穿护甲", "points": 0,  "reduction": 0,  "speedPenalty": 0 },
+  "light": { "name": "轻甲",     "points": 40, "reduction": 20, "speedPenalty": 0 },
+  "heavy": { "name": "重甲",     "points": 80, "reduction": 35, "speedPenalty": 5 }
+}

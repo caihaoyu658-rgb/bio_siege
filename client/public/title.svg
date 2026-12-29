@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 102">
+  <defs>
+    <filter id="wear" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".38 .53" numOctaves="3" seed="9"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 13 -3.6"/>
+      <feComposite in="SourceGraphic" operator="in"/>
+    </filter>
+    <mask id="cuts">
+      <path fill="white" d="M0 0H438V102H0z"/>
+      <path d="M0 84l134-38L0 88M57 101l54-25-48 25M146 37l116-31-45 14M230 101l73-35-47 25M364 46l73-31-11 6M377 6l-41 18 40-20M11 54l50-15-50 17M310 0l-39 39 44-39"/>
+    </mask>
+  </defs>
+  <g mask="url(#cuts)" filter="url(#wear)" fill="#f3f2e9">
+    <g transform="translate(18 3) skewX(-10)">
+      <path d="M13 3h17l-3 13h14V0h19v16h35l-6 16H60v15h30v15H60v16h37v16H0V78h41V62H9V47h32V32H21l-5 11H0L9 20z"/>
+      <path transform="translate(105)" d="M23 0h19L30 24v72H11V49L0 63V36L12 22zM47 1h18v30L95 8v23L65 53v24h15l3-18h16l-4 31-9 5H54l-7-7V64L34 74V53l13-9z"/>
+      <g transform="translate(211)">
+        <path fill-rule="evenodd" d="M1 2h95v94H80v-4H17v4H1zM17 16v63h63V16z"/>
+        <path d="M21 21h18v-3h15v3h21v10H54v5h18v10H54v4h22v23H59v-9h4v-4h-9v16H39V60H20V50h19v-4H23V36h16v-5H21z"/>
+      </g>
+      <path transform="translate(314)" d="M8 4h15v19h7v15h-7v26l6-2v15l-29 9V70l8-2V38H0V23h8zM33 14h29L61 0h15l1 14h7L80 2h13l4 12h3v15H77l2 24 7-18h14L84 72l3 7 11-9v19l-12 8-8-4-5-9-13 12H41l19-19H47V64h4V50h-5v13l-3 18-7 15H20l8-18 5-22zM46 29v8h17v34l5-6-5-36z" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

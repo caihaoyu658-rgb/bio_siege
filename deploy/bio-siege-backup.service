@@ -1,0 +1,16 @@
+[Unit]
+Description=Back up BIO SIEGE accounts and configuration
+After=bio-siege.service
+
+[Service]
+Type=oneshot
+User=bio-siege
+Group=bio-siege
+UMask=0077
+ExecStart=/usr/bin/python3 -B /opt/bio-siege/current/deploy/backup.py
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+ReadWritePaths=/var/backups/bio-siege

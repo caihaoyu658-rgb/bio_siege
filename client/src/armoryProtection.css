@@ -1,0 +1,54 @@
+.armory-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;
+}
+.armory-heading button {
+  padding:8px 12px; font-weight:700; border:1px solid #648892; background:#142835;
+}
+.armory-heading button:hover {border-color:var(--acid)}
+.armory-heading button>svg {color:var(--human)}
+#protection-summary {
+  border-left:1px solid var(--line); padding-left:12px; font-size:13px; font-weight:400; color:var(--dim);
+}
+
+#panel[data-section="protection"] {width:min(550px,94vw)}
+#protection h3 {margin:18px 0 10px; font-size:14px}
+#protection label {
+  position:relative; margin:0; padding:14px; border:1px solid var(--line); background:#091821ab;
+  cursor:pointer; line-height:1.6;
+}
+#protection label:hover {border-color:#ff9951}
+#protection label:has(:checked) {background:#492e2199; border-color:var(--acid)}
+#protection label:focus-within {outline:2px solid white; outline-offset:2px}
+#protection b {font-size:16px; color:var(--text)}
+#protection input {
+  position:absolute; top:16px; right:12px; width:16px; height:16px;
+  padding:0; margin:0; cursor:pointer; accent-color:var(--acid);
+}
+#protection .suit-choice {display:grid; gap:6px}
+.suit-choice small {margin-left:10px; color:var(--human)}
+#protection #bio-suit {
+  appearance:none; width:38px; height:21px; padding:2px; border:0; border-radius:11px; background:#485c67;
+}
+#bio-suit::before {content:""; display:block; width:17px; height:17px; border-radius:50%; background:white}
+#protection #bio-suit:checked {background:var(--acid)}
+#bio-suit:checked::before {transform:translateX(17px)}
+#armor-options {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+#armor-options label {display:grid; gap:4px}
+#armor-options b {margin-bottom:6px}
+#armor-options strong {font:700 20px var(--mono); color:var(--text)}
+#armor-options :checked~span strong {color:#ffac74}
+#protection p {margin-top:12px; font-size:13px; line-height:1.6}
+@media (max-width:570px) {
+  #protection-summary {display:none}
+  .armory-heading h2 small {display:none}
+  #protection label {font-size:12px; padding:10px 8px}
+  #protection b {font-size:14px}
+  #protection input {top:13px; right:6px; width:14px; height:14px}
+  #armor-options strong {font-size:16px}
+}
+@media (max-width:410px) {
+  #armor-options {grid-template-columns:1fr}
+  #armor-options label {grid-template-columns:1fr 1fr; padding:8px 14px; gap:2px}
+  #armor-options b {margin:0}
+  #armor-options input {right:12px}
+}

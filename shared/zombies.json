@@ -1,0 +1,111 @@
+{
+  "order": ["ripper", "hunter", "butcher", "shade", "hook", "brute"],
+  "mother": {"name": "母体", "hpMul": 2.2, "hpPerHuman": 250, "scale": 1.12, "speedMul": 1.04},
+  "attack": {
+    "range": 2.1,
+    "arcCos": 0.35,
+    "cooldown": 0.85,
+    "heightTolerance": 1.9,
+    "windup": 0.14,
+    "active": 0.09,
+    "motherDamageMul": 1.2,
+    "feedback": 0.7
+  },
+  "classes": {
+    "ripper": {
+      "name": "撕裂者",
+      "desc": "均衡型感染者。技能「狂暴」：短时间大幅加速",
+      "model": "zombie_base",
+      "tint": "#ffffff",
+      "scale": 1.0,
+      "hp": 2400,
+      "speed": 5.45,
+      "jumpMul": 1.0,
+      "kbResist": 1.0,
+      "ability": {"id": "frenzy", "name": "狂暴", "duration": 4, "cooldown": 18, "speedMul": 1.4},
+      "clawMul": 1,
+      "cooldownMul": 1
+    },
+    "hunter": {
+      "name": "猎手",
+      "desc": "血少但又快又能跳。技能「飞扑」：向准星方向猛扑出去",
+      "model": "civ_woman",
+      "tint": "#8fbf7a",
+      "scale": 0.97,
+      "hp": 1600,
+      "speed": 6.1,
+      "jumpMul": 1.3,
+      "kbResist": 1.25,
+      "ability": {"id": "leap", "name": "飞扑", "duration": 0.9, "cooldown": 8, "forward": 13, "up": 6.5},
+      "clawMul": 1,
+      "cooldownMul": 1
+    },
+    "butcher": {
+      "name": "屠夫",
+      "desc": "血厚、几乎打不退，但走得慢。技能「钢铁皮肤」：短时间大幅减伤",
+      "model": "civ_man",
+      "tint": "#b06a5a",
+      "scale": 1.22,
+      "hp": 4300,
+      "speed": 4.75,
+      "jumpMul": 0.95,
+      "kbResist": 0.4,
+      "ability": {"id": "ironhide", "name": "钢铁皮肤", "duration": 5, "cooldown": 20, "damageMul": 0.3, "knockbackMul": 0.3},
+      "clawMul": 1,
+      "cooldownMul": 1
+    },
+    "shade": {
+      "name": "幽影",
+      "desc": "绕后偷袭型。技能「隐身」：几乎完全透明，受伤或攻击后现形",
+      "model": "civ_adventurer",
+      "tint": "#7a86b8",
+      "scale": 1.0,
+      "hp": 1750,
+      "speed": 5.6,
+      "jumpMul": 1.1,
+      "kbResist": 1.1,
+      "ability": {"id": "cloak", "name": "隐身", "duration": 7, "cooldown": 17, "alpha": 0.07},
+      "clawMul": 1,
+      "cooldownMul": 1
+    },
+    "hook": {
+      "name": "拖链者",
+      "desc": "牵引 · 用能量索把准星下的一名人类拉向自己",
+      "model": "civ_man",
+      "tint": "#43d9ce",
+      "scale": 1.06,
+      "hp": 2200,
+      "speed": 5.25,
+      "jumpMul": 1,
+      "kbResist": 0.94,
+      "ability": {
+        "id": "hook",
+        "name": "牵引",
+        "range": 12,
+        "distance": 4,
+        "windup": 0.2,
+        "duration": 0.36,
+        "minDistance": 1.1,
+        "cooldown": 12,
+        "heroes": true,
+        "aimRadius": 0.75
+      },
+      "clawMul": 1,
+      "cooldownMul": 1
+    },
+    "brute": {
+      "name": "甲壳暴君",
+      "desc": "盲怒 · 加速、抗伤和抗击退，暂时看不见人类",
+      "model": "civ_man",
+      "tint": "#ed7143",
+      "scale": 1.14,
+      "hp": 3300,
+      "speed": 4.9,
+      "jumpMul": 0.98,
+      "kbResist": 0.8,
+      "ability": {"id": "brute", "name": "盲怒", "duration": 5, "cooldown": 18, "speedMul": 1.2, "damageMul": 0.5, "knockbackMul": 0.5},
+      "clawMul": 1,
+      "cooldownMul": 1
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=BIO SIEGE multiplayer game
+After=network.target
+
+[Service]
+User=bio-siege
+Group=bio-siege
+StateDirectory=bio-siege
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/bio-siege/current
+ExecStart=/opt/bio-siege/venv/bin/python -B server/main.py --host 127.0.0.1 --port 7600 --admin-port 7601 --database /var/lib/bio-siege/siege.sqlite3
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

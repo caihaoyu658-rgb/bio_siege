@@ -1,0 +1,75 @@
+#identity-tag,#battle-series,#hero-select,#skill-meter,#round-receipt {
+  position:absolute;padding:7px 14px;background:#06121be8;border-bottom:2px solid #5fdbe4;
+  color:#edfcff;font:600 12px var(--font);letter-spacing:1px;white-space:nowrap
+}
+#identity-tag {bottom:3px;left:20px;padding:1px 9px;border:0;font:12px var(--mono)}
+#battle-series,#hero-select,#round-receipt,#skill-meter {left:50%;transform:translateX(-50%)}
+#battle-series {top:87px;color:#d4f5ff;font-size:11px}
+#skill-meter {bottom:58px;border-color:#ffce55;color:#ffdf8f}
+#hud.zombie #skill-meter {bottom:125px;color:#ffb998;border-color:#fb7a40}
+#hud.blinded::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#6f0a000c 30%,#38130ca0 80%,#1c0909e8)}
+#hud.blinded #direction,#hud.blinded #hint {display:none}
+#hud.eliminated :is(#ammo,#power,#reload,#crosshair,#skill-meter,#scope) {display:none}
+#hero-select {bottom:10%;z-index:3;padding:13px 15px;font-size:13px;border-color:#ffbe53;text-align:center}
+#hud,#hero-select article {--blade:#ffbc61}
+#hud[data-hero="guardian"],#hero-select [data-hero="guardian"] {--blade:#ffcd64}
+#hud[data-hero="dash"],#hero-select [data-hero="dash"] {--blade:#70edff}
+#hud[data-hero="overdrive"],#hero-select [data-hero="overdrive"] {--blade:#ee9cff}
+#hud[data-hero="falcon"],#hero-select [data-hero="falcon"] {--blade:#ff8f76}
+#hud[data-hero="falcon"] #skill-meter {bottom:56px;text-align:center}
+#skill-meter .blink-count {display:flex;align-items:center;gap:4px;color:#ffda94;margin-top:5px}
+#skill-meter .blink-count i {flex:1;min-width:5px;height:6px;background:#694842;transform:skewX(-24deg)}
+#skill-meter .blink-count i.lit {background:linear-gradient(90deg,#ff623d,#ffdf89);box-shadow:0 0 6px #ff6a3244}
+#hero-select article {vertical-align:top;min-height:97px;align-content:start}
+@media(max-width:1030px) {
+  #hud[data-hero="falcon"] #skill-meter {bottom:170px}
+  #hero-select {white-space:normal;width:max-content;max-width:96vw}
+}
+#hero-select article {display:inline-grid;grid-template-columns:25px auto;gap:4px 8px;align-items:center;margin:10px 3px 0;padding:10px;text-align:left;background:linear-gradient(123deg,color-mix(in srgb,var(--blade) 18%,#09141b),#101e2b);border:1px solid color-mix(in srgb,var(--blade) 45%,#071620)}
+#hero-select b {grid-row:1/3;font:700 23px var(--mono);color:var(--blade)}
+#hero-select strong {font-size:16px;color:var(--blade)}
+#hero-select span {grid-column:span 2;color:#cbdeeb;font-size:12px}
+#hero-select .locked {filter:grayscale(1);opacity:.65}
+#hud.hero #ammo .count {display:none}
+#hud.hero #ammo .wname {font-size:20px;letter-spacing:4px;font-weight:800;color:var(--blade)}
+#hud.hero #ammo .slots span.on,#hud.hero #hp #hp-bar {background:var(--blade);border-color:var(--blade)}
+#hud.hero :is(#ammo,#hp,#power) {border-color:var(--blade);background:linear-gradient(100deg,color-mix(in srgb,var(--blade) 10%,#06131eed),#06131ecf)}
+#hud.hero #skill-meter {background:#06131eee;border-bottom:0;padding-bottom:10px}
+#hud.hero #skill-meter::after {content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--blade);transform-origin:left;transform:scaleX(var(--progress,1))}
+#hud.hero #hint {bottom:28px;margin:auto;width:max-content;background:#06131ecd;color:#f4faff;padding:3px 10px;font-size:12px}
+#hud.hero #hero-badge,#hud.hero #skill-meter.charged {color:var(--blade)}
+#hud.hero #skill-meter:not(.charged) {color:#d6dfed}
+#round-receipt {z-index:5;bottom:6%;font-size:14px;border-color:#ffae59;color:#ffdb9e;max-width:94vw;white-space:normal}
+#hud #scoreboard {width:min(800px,94vw);z-index:4}
+#hud #scoreboard td:nth-child(2) {max-width:135px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#match-report {width:min(610px,94vw);font-size:14px}
+#match-report header,#match-report .result-row {display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:8px;border-bottom:1px solid #e1f2ff22}
+#match-report h2 {font-size:19px;margin:0}
+#match-report h3 {color:#ffbb60}
+#match-report summary,#match-report button {cursor:pointer}
+#match-report summary {padding:6px 0}
+#match-report button {background:#1c3f50;padding:6px 12px;color:#cff9ff;font:13px var(--mono)}
+#match-report details small {color:#9ee1df}
+#match-report .round-history small {display:block;color:#9ee1df;margin-bottom:4px}
+#match-report .round-history {padding:8px 13px;background:#07191d;line-height:1.9;color:#e8d5b7}
+@media(max-height:720px) {
+  #hud #scoreboard {top:48%;max-height:82vh}
+  #hud #scoreboard td {padding:2px 6px}
+  #round-receipt {bottom:2%;font-size:12px}
+}
+@media(max-width:1000px) {
+  #hero-select {padding:6px;width:max-content;max-width:96vw;white-space:normal}
+  #hero-select article {padding:6px;grid-template-columns:20px auto;min-height:86px}
+  #hero-select strong {font-size:13px}
+}
+@media(max-width:850px) {
+  #hud.hero :is(#hp,#power) {width:210px}
+  #hud.hero #ammo .slots span {padding:5px 4px;font-size:11px}
+  #hud.hero #skill-meter {letter-spacing:0;padding-inline:9px}
+  #hero-select:has(article:nth-of-type(4)) {max-width:460px}
+  #hero-select article {width:194px}
+}
+@media(max-width:690px) {
+  #hud.hero #skill-meter {bottom:113px}
+  #hud.hero #hint {bottom:2px;right:16px;left:auto}
+}
