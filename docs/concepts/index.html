@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生化围城 · 幻想图鉴</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091119;color:#fff6df;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1410px;width:93%;margin:34px auto 60px}
+header{position:relative;background:linear-gradient(90deg,#0b1221 10%,#0a1021cc 32%,transparent 68%),url(dragons.png) right 17% / 72% auto no-repeat,#0b1221;border:1px solid #354054;padding:clamp(18px,4vw,65px);border-radius:16px}
+h1{margin:10px 0;font:700 clamp(28px,3.5vw,55px)/1.3 "STKaiti","KaiTi",serif;letter-spacing:.045em}header span,small{color:#ffd183;font-weight:700;letter-spacing:.18em}p{margin:6px 0;color:#bdd1de}
+nav,aside{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav{position:sticky;top:0;background:#091119f5;z-index:2;padding:17px 0;border-bottom:1px solid #27323f}
+button{font:inherit;background:#152333;border:1px solid #354758;border-radius:7px;color:#dbe7f4;padding:6px 15px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#ffd183;color:#ffd183}button.selected{background:#f9d18c;border-color:#f9d18c;color:#251d18;font-weight:700}
+aside{margin:15px 0 22px}aside button{font-size:13px;border-radius:40px;padding:5px 12px}aside small{margin-right:5px}
+#clips{display:flex;gap:7px;flex-wrap:wrap;width:100%}
+#clips button{display:inline-flex;align-items:center;gap:6px;min-height:38px}
+#clips button::before{content:"▷";color:#ffd183}
+#clips button[data-medal]::before{content:"";width:50px;height:25px;background:url(../../client/public/assets/ui/medals.webp) center top/100% 200% no-repeat}
+#clips button[data-medal="human"]::before{background-position:center bottom}
+#clips button:active{background:#354758}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;border-radius:12px;border:1px solid #2c4054;background:#101d29;overflow:hidden}
+figure button{width:100%;padding:0;display:block;overflow:hidden;border:0}
+img{display:block;width:100%;transition:transform .25s}button:hover img{transform:scale(1.04)}
+figcaption{padding:14px 18px;font-weight:600;color:#fff}figcaption p{font-size:13px;font-weight:400}
+dialog{border:1px solid #546273;padding:0;background:#101d29;color:white;border-radius:12px;max-width:94vw;max-height:95vh}dialog::backdrop{background:#03070ce8}
+dialog img{max-height:78vh;object-fit:contain;min-width:min(70vw,900px)}
+footer{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+@media(max-width:800px){section,.wide{grid-template-columns:1fr}header p{max-width:56%}nav button{font-size:13px;padding:4px 9px}main{margin-top:14px}nav{position:static}}
+</style>
+<main>
+<header><span>BIO SIEGE　/　ART & SOUND</span><h1>生化围城 · 幻想图鉴</h1><p>八座战场　双龙巡游　四位英雄觉醒</p><a style="color:#ffd183" href="../turnarounds/index.html">进入 Blender 四视角对照图鉴 ↗</a></header>
+<nav></nav>
+<aside aria-label="音效试听"><small>音效试听</small><div id="clips"></div></aside>
+<section></section>
+</main>
+<dialog><img alt=""><footer><b></b><button>关闭</button></footer></dialog>
+<script src="names.js"></script><script src="audio.js"></script>
+<script>
+const tabs={}, model=(id,detail='',style='')=>['renders/model-'+id+style+'.png',names[id],detail]
+function gear(ids){
+  return ids.split(' ').flatMap(k=>[model(k,'原版'),model(k+'_1',names[k]+' · 金币涂装'),model(k+'_2',names[k]+' · 点券涂装')])
+}
+tabs['双龙']=gear('yanlong tianlong')
+const skills={guardian:'曜轮圣盾 · 日轮弹 / 震地盾击',dash:'霜羽双月戟 · 双月横扫 / 穿霜刃',overdrive:'蚀星仪 · 星芒连射 / 星核坍缩',falcon:'赤翎 · 轻击瞬移 / 猎空'}
+tabs['英雄与专武']=['-fine','-cute'].flatMap(style=>Object.keys(skills).map(k=>model(k,skills[k],style)))
+tabs['八境实景']=[
+ ['solstice','日轮天宫','十字飞桥 · 四翼云台'],['warehouse','狮心军械厅','双层回廊 · 侧翼包抄'],
+ ['dock','望月帆港','穿行船腹 · 争夺船桥'],['lab','深井培养区','培养舱群 · 内外环线'],['greenhouse','浮莲花园','折形花廊 · 观景高台'],
+ ['crown','王冠圣庭','三路柱廊 · 中庭王冠'],['astral','星穹仪宫','星仪天桥 · 两翼低路'],['forge','熔火王座','双层外环 · 中央熔炉']
+].map(([id,title,copy])=>['renders/scene-'+id+'.png',title,copy])
+tabs['常规装备']=gear('rifle pistol knife auto heavy smg shotgun carbine mg pulse sniper dmr')
+tabs['人类与感染体']='swat scout rescue research ripper hunter butcher shade hook brute'.split(' ').flatMap(k=>[model(k,'精致外观','-fine'),model(k,'可爱外观','-cute')])
+tabs['游戏界面']=[['renders/guardian-battle.png','日曜卫士','第一人称 · 变身与护盾'],['renders/reward.png','双龙秘藏','奖励确认']]
+tabs['游戏界面'].unshift(['renders/falcon-battle.jpg','绯隼','第一人称 · 猎空与瞬移计数'])
+tabs['概念原画']=['heroes','dragons','maps','equipment','actors'].map((id,i)=>[id+'.png',['英雄与专武','炎龙与天龙','五张地图','装备分档','人类与感染体'][i],'GPT 生图 · 建模参考'])
+tabs['概念原画'].unshift(['../turnarounds/falcon.png','绯隼','全身四视图 · 建模参考'])
+const grid=document.querySelector('section'), modal=document.querySelector('dialog')
+function openTab(tab){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('selected',b.textContent===tab))
+ grid.classList.toggle('wide',['概念原画','游戏界面','八境实景'].includes(tab))
+ grid.replaceChildren()
+ for(const [src,label,desc] of tabs[tab]){
+   const fig=document.createElement('figure')
+   fig.innerHTML='<button><img loading="lazy"></button><figcaption><strong></strong><p></p></figcaption>'
+   const img=fig.querySelector('img')
+   img.alt=fig.querySelector('strong').textContent=label
+   img.src=src
+   fig.querySelector('p').textContent=desc
+   fig.querySelector('button').onclick=()=>{
+     modal.querySelector('img').src=src
+     modal.querySelector('b').textContent=label+'　'+desc
+     modal.showModal()
+   }
+   grid.append(fig)
+ }
+}
+modal.onclick=()=>modal.close()
+for(const tab of Object.keys(tabs)){
+ const btn=document.createElement('button')
+ btn.textContent=tab
+ btn.onclick=()=>{openTab(tab);window.scrollTo(0,0)}
+ document.querySelector('nav').append(btn)
+}
+const sound=new GalleryAudio.Sound(), clips=document.getElementById('clips')
+const shots=ids=>ids.split(' ').map(k=>[names[k],()=>sound.shot(k)])
+let preview=0
+const groups={
+ '命中与击杀':[
+   ['命中',()=>sound.hitmarker(false)],['爆头',()=>sound.hitmarker(true)],
+   ['击杀感染体',()=>sound.medal('mutant',false,1),'mutant'],
+   ['击杀对手',()=>sound.medal('human',false,1),'human'],
+   ['爆头三连',id=>{
+     sound.medal('human',false,1)
+     setTimeout(()=>{if(id===preview)sound.medal('human',false,2)},460)
+     setTimeout(()=>{if(id===preview)sound.medal('human',true,3)},920)
+   }],
+   ['感染成功',()=>sound.medal('infect',false,1)],['击败英雄',()=>sound.medal('hero',false,1)]
+ ],
+ '主武器':shots('rifle smg shotgun sniper mg carbine pulse dmr yanlong tianlong'),
+ '副武器与动作':[
+   ...shots('pistol heavy auto knife'),['换弹',()=>sound.reload(1.8)],['脚步',()=>sound.step(false)],
+   ['感染体脚步',()=>sound.step(true)],['低吼',()=>sound.growl()],['挥爪',()=>sound.claw()]
+ ],
+ '技能与奖励':[['龙爆',()=>sound.dragonBurst(null)],...Object.keys(skills).map(k=>[names[k],()=>sound.ability(k)]),['中奖',()=>sound.menu('prize')]]
+}
+for(const [title,samples] of Object.entries(groups)){
+ const group=document.createElement('button')
+ group.textContent=title
+ group.onclick=()=>{
+   preview++
+   for(const b of document.querySelectorAll('aside > button')){
+     b.classList.toggle('selected',b===group)
+     b.setAttribute('aria-pressed',String(b===group))
+   }
+   clips.replaceChildren()
+   for(const [label,play,medal] of samples){
+     const btn=document.createElement('button')
+     btn.textContent=label
+     if(medal)btn.dataset.medal=medal
+     btn.onclick=async()=>{
+       const id=++preview
+       sound.resume()
+       await sound.ready()
+       if(id===preview)play(id)
+     }
+     clips.append(btn)
+   }
+ }
+ clips.before(group)
+}
+document.querySelector('aside > button').click()
+openTab('双龙')
+</script>
+</html>
