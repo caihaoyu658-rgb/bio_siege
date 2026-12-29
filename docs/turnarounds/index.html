@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生化围城 · 四视角对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf4fa;background:radial-gradient(ellipse at 85% 0%,#1b3042,transparent 55%),#090f17;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(95%,1780px);margin:auto;padding:26px 0}
+header,footer,nav,section,article{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header,section{padding-bottom:16px;border-bottom:1px solid #354454}
+small,strong{color:#ffd493;letter-spacing:.12em}strong{font-size:17px}
+nav{margin:20px 0 12px}a{color:#c2d5e5;text-decoration:none}
+button{border:1px solid #34495d;border-radius:6px;color:#c9d7df;background:#112030;padding:7px 15px;font:inherit;cursor:pointer}
+button:hover,a:hover{color:#ffdb9e;border-color:#bf9050}button[aria-pressed=true]{background:#f8d298;border-color:#ffdeae;color:#151719}
+section{gap:7px}section button{background:none;padding:5px 10px;font-size:14px}article{margin:18px 0}
+h1{font:700 clamp(24px,3vw,42px) "KaiTi",serif;margin:0 auto 0 6px}
+figure{margin:0;min-width:0;border:1px solid #344759;border-radius:10px;overflow:hidden;background:#122133}
+figcaption{padding:10px 16px;background:#14283a;color:#e6edf2}
+figcaption small{float:right;letter-spacing:.04em}
+figure button{border:none;display:block;width:100%;padding:0;border-radius:0;cursor:zoom-in}
+img{width:100%;height:clamp(275px,29vw,60vh);display:block;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+p{color:#acbfce;font-size:14px}footer{border-top:1px solid #354454;padding-top:14px;justify-content:start;gap:22px}
+dialog{padding:0;max-width:98vw;max-height:97vh;background:#122133;border:1px solid #415564}
+dialog::backdrop{background:#030815ef}dialog img{width:95vw;height:90vh;cursor:zoom-out}
+dialog button{position:absolute;right:10px;top:10px}
+@media(max-width:840px){.grid{grid-template-columns:1fr}img{height:auto}nav button{padding:5px 9px}section{max-height:130px;overflow:auto}article button{padding:5px 9px}}
+</style></head>
+<body><main>
+<header><strong>生化围城　/　四视角对照</strong><a href="../concepts/index.html">外观图鉴与音效试听 ↗</a></header>
+<nav aria-label="类别"></nav><section aria-label="选择模型"></section>
+<article><small id="count"></small><h1></h1><button id="prev" aria-label="上一个">←</button><button id="next" aria-label="下一个">→</button></article>
+<div class="grid">
+<figure><figcaption>多视角原画<small>生成参考</small></figcaption><button><img id="ref"></button></figure>
+<figure><figcaption>游戏模型<small id="type"></small></figcaption><button><img id="render"></button></figure>
+</div>
+<p id="note"></p>
+<details style="margin:12px 0;color:#dfc295"><summary style="cursor:pointer"></summary>
+<p>用白色材质重新渲染导出模型，再与建模所用的三张原画二值轮廓对齐。按角色高度或装备长度等比缩放、居中，在镜像方向中取最大交并比（IoU）。数值只衡量二维轮廓吻合程度。纹理、光照、动画、细节和第四视角未参与评分。地图机位差异较大，未评分。</p></details>
+<footer><a id="project" download>Blender 源工程 ↓</a><a id="asset" download>游戏 GLB ↓</a><a id="prompt" target="_blank">生图提示词 ↗</a><a href="../../art/blender/README.md">工程说明 ↗</a></footer>
+</main><dialog><img alt=""><button>关闭</button></dialog>
+<script src="../concepts/names.js"></script><script src="outlines.js"></script>
+<script>
+const groups={'角色':'guardian dash overdrive falcon swat scout rescue research ripper hunter butcher shade hook brute','装备':'yanlong tianlong rifle smg shotgun pistol heavy auto mg pulse dmr sniper carbine knife','英雄专武':'sunshield glaive orb','场景':'solstice warehouse lab dock greenhouse crown astral forge'}
+Object.assign(names,{sunshield:'曜轮圣盾',glaive:'霜羽双月戟',orb:'蚀星仪',solstice:'落日天穹',warehouse:'寂静仓库',dock:'午夜码头',lab:'深层实验室',greenhouse:'潮汐温室',crown:'王冠圣庭',astral:'星穹仪宫',forge:'熔火王座'})
+const keys=Object.values(groups).join(' ').split(' '), $=q=>document.querySelector(q), modal=$('dialog')
+let current=-1,group=''
+function tab(host,label,target){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>{location.hash=target}
+ $(host).append(b)
+ return b
+}
+for(const [label,list] of Object.entries(groups))tab('nav',label+' · '+list.split(' ').length,list.split(' ')[0]).dataset.label=label
+function show(){
+ current=Math.max(0,keys.indexOf(location.hash.slice(1)))
+ const k=keys[current], g=Object.keys(groups).find(label=>groups[label].split(' ').includes(k))
+ if(group!==g){
+   group=g
+   $('section').replaceChildren()
+   for(const id of groups[g].split(' '))tab('section',names[id],id).dataset.key=id
+ }
+ document.querySelectorAll('nav button,section button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.label===g||b.dataset.key===k)))
+ const stem=g==='装备'?k+'-v2':k,world=g==='场景',person=g==='角色'
+ $('#count').textContent=String(current+1).padStart(2,'0')+' / '+keys.length
+ $('h1').textContent=names[k]
+ $('#ref').src=stem+'.png'
+ $('#render').src='renders/'+k+'.jpg'
+ $('#ref').alt=names[k]+'原画'
+ $('#render').alt=names[k]+'实机四视角'
+ $('#project').href='../../art/blender/'+(world?k:k==='falcon'?'Falcon':person?'Characters':'Equipment')+'.blend'
+ $('#asset').href='../../client/public/assets/forge/'+k+'.glb'
+ $('#prompt').href=stem+'.txt'
+ $('details').hidden=world
+ $('summary').textContent=world?'':'轮廓交并比　'+outlines[k].map((score,i)=>(person?['正面','侧面','背面']:['侧面','俯视','另一侧'])[i]+' '+score+'%').join('　')+'　·　查看测量方法'
+ $('#type').textContent=world?'场景实拍 · WebGL':'GLB 静态渲染'
+ $('#note').textContent=(world?'场景由地图结构、Blender 装饰层和游戏光照共同构成。四个实机机位与原画构图有差异。':person?'正面、侧面、背面和斜前方。精致和可爱外观共用基础网格，骨骼和动作在局内加载。':'侧面、俯视、另一侧和斜视。涂装、环绕龙和技能特效由游戏添加。')+' 点击图片放大，方向键切换模型。'
+}
+const step=n=>location.hash=keys[(current+n+keys.length)%keys.length]
+$('#next').onclick=()=>step(1)
+$('#prev').onclick=()=>step(-1)
+window.onkeydown=e=>{if(!modal.open&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
+for(const btn of document.querySelectorAll('figure button'))btn.onclick=()=>{
+ const img=btn.querySelector('img')
+ $('dialog img').src=img.src
+ $('dialog img').alt=img.alt
+ modal.showModal()
+}
+modal.onclick=()=>modal.close()
+window.onhashchange=show
+show()
+</script></body></html>
